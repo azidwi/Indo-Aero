@@ -3,23 +3,22 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Akun admin awal. Ubah lewat .env (ADMIN_*) atau ganti password di menu Settings.
+        User::updateOrCreate(
+            ['username' => env('ADMIN_USERNAME', 'admin')],
+            [
+                'name'     => env('ADMIN_NAME', 'Admin'),
+                'email'    => env('ADMIN_EMAIL', 'admin@indoaerosemesta.com'),
+                'password' => env('ADMIN_PASSWORD', 'admin12345'),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $this->call(PartsSeeder::class);
     }
 }

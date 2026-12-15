@@ -3,160 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Access - Warehouse</title>
-
+    <title>PT Indo Aero Semesta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Poppins, Arial, sans-serif; }
 
         body {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            background: #f4f7fb;
-        }
-
-        .access-container {
-            width: 90%;
-            max-width: 900px;
-            text-align: center;
-        }
-
-        .logo {
-            width: 90px;
-            height: 90px;
-            object-fit: contain;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            font-size: 32px;
+            justify-content: space-between;
+            background: #eef6fb;
             color: #14213d;
-            margin-bottom: 8px;
         }
 
-        .subtitle {
-            color: #6b7280;
-            margin-bottom: 40px;
-        }
+        .top-line { width: 100%; height: 8px; background: linear-gradient(90deg, #0a5cc0, #4ba0f5); }
 
-        .access-options {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
+        main { width: 90%; max-width: 460px; text-align: center; padding: 40px 0; }
 
-        .access-card {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 18px;
+        .logo { width: 170px; height: auto; margin-bottom: 28px; }
+
+        h1 { font-size: 26px; font-weight: 600; margin-bottom: 8px; }
+
+        .subtitle { color: #5b6b7d; font-size: 15px; line-height: 1.6; margin-bottom: 32px; }
+
+        .btn-customer {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            background: #0c73d8;
+            color: #fff;
             text-decoration: none;
-            color: inherit;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            transition: 0.3s ease;
-            border: 1px solid #e5e7eb;
+            font-weight: 500;
+            transition: background .2s;
         }
+        .btn-customer:hover { background: #0a5cc0; }
 
-        .access-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-        }
+        footer { width: 100%; padding: 18px; text-align: center; font-size: 12px; color: #8a97a6; }
 
-        .icon {
-            font-size: 55px;
-            margin-bottom: 20px;
-        }
-
-        .access-card h2 {
-            color: #14213d;
-            margin-bottom: 10px;
-        }
-
-        .access-card p {
-            color: #6b7280;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        .button {
+        /* Tombol admin sengaja kecil dan tidak mencolok */
+        .admin-link {
             display: inline-block;
-            padding: 12px 25px;
-            border-radius: 10px;
-            background: #14213d;
-            color: white;
-            font-weight: bold;
+            margin-left: 10px;
+            padding: 3px 10px;
+            border: 1px solid #c3d3e3;
+            border-radius: 4px;
+            color: #6b7c8f;
+            font-size: 11px;
+            text-decoration: none;
+            transition: all .2s;
         }
-
-        @media (max-width: 700px) {
-            .access-options {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 26px;
-            }
-        }
+        .admin-link:hover { background: #0c73d8; border-color: #0c73d8; color: #fff; }
     </style>
 </head>
-
 <body>
+    <div class="top-line"></div>
 
-    <div class="access-container">
+    <main>
+        <img src="{{ asset('images/logo.png') }}" alt="Indo Aero Semesta" class="logo">
+        <h1>Welcome to Indo Aero Warehouse</h1>
+        <p class="subtitle">Browse the aircraft parts available in our warehouse.<br>No account needed.</p>
+        <a href="{{ route('home') }}" class="btn-customer">Continue as Customer</a>
+    </main>
 
-        {{-- Ini Logo --}}
-        <img src="{{ asset('images/logo.png') }}" alt="Warehouse Logo" class="logo">
-
-        <h1>Welcome to Warehouse</h1>
-        <p class="subtitle">Choose how you want to access the system</p>
-
-        <div class="access-options">
-
-            {{-- CUSTOMER / GUEST --}}
-            <a href="{{ route('home') }}" class="access-card">
-
-                <div class="icon">👤</div>
-
-                <h2>Continue as Guest</h2>
-
-                <p>
-                    Browse aircraft parts and view company contact information
-                    without an account.
-                </p>
-
-                <span class="button">
-                    Enter as Guest
-                </span>
-
-            </a>
-
-
-            {{-- ADMIN --}}
-            <a href="{{ route('admin.login') }}" class="access-card">
-
-                <div class="icon">🔐</div>
-
-                <h2>Login as Admin</h2>
-
-                <p>
-                    Access the administration dashboard to manage aircraft
-                    part information.
-                </p>
-
-                <span class="button">
-                    Admin Login
-                </span>
-
-            </a>
-
-        </div>
-
-    </div>
-
+    <footer>
+        © {{ date('Y') }} PT Indo Aero Semesta
+        <a href="{{ route('admin.login') }}" class="admin-link">Login as Admin</a>
+    </footer>
 </body>
 </html>

@@ -2,20 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\PartsImport;
-use App\Models\Part;
+use Illuminate\Database\Seeder;
 
 class PartsSeeder extends Seeder
 {
     public function run(): void
     {
-        Part::truncate();
-
-        Excel::import(
-            new PartsImport,
-            storage_path('app/inventory.xlsx')
-        );
+        // Sheet "Warehouse 02" = daftar part terbaru dari inventory.
+        $result = PartsImport::run(storage_path('app/inventory.xlsx'), 'Warehouse 02', replace: true);
+        $this->command?->info("Import {$result['total']} part dari sheet {$result['sheet']}");
     }
 }

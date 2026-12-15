@@ -27,7 +27,7 @@ body{
 }
 
 nav{
-    background:#0c73d8;
+    background:transparent;
 }
 
 .navbar{
@@ -74,8 +74,10 @@ nav{
     color:#fff;
     text-decoration:none;
 }
-.navbar p{
-    color: white;
+.navbar .phone{
+    color:white;
+    font-weight:600;
+    font-size:18px;
 }
 
 .search-section{
@@ -308,16 +310,20 @@ nav{
     cursor: pointer;
 }
 
+/* Navbar + hero: satu gradasi halus dari biru tua ke biru muda */
+.site-head{
+    background:linear-gradient(180deg,#0a5cc0 0%,#1478de 34%,#4ba0f5 68%,#a6d0fa 88%,#eef6fb 100%);
+}
+
 .hero{
-    background:#4ba0f5;
     color:white;
-    padding:1px 20px;
+    padding:38px 20px 100px;
     text-align:center;
 }
 
 .hero h1{
     font-size:43px;
-    margin-bottom:15px;
+    margin-bottom:10px;
 }
 
 .hero p{
@@ -327,7 +333,7 @@ nav{
 
 footer{
     margin-top:80px;
-    background:#0c73d8;
+    background:linear-gradient(180deg,#1478de,#0a5cc0);
     color:white;
     text-align:center;
     padding:30px;
@@ -355,7 +361,7 @@ html{
 }
 
 .parts-grid.show{
-    opacity: 9;
+    opacity: 1;
     transform: translateY(0);
 }
 
@@ -365,7 +371,7 @@ html{
 }
 
 .refresh-show{
-    opacity: 9;
+    opacity: 1;
 }
 
 @media(max-width:768px){
@@ -413,3 +419,49 @@ html{
         transform: translateX(calc(-250 * 9));
     }
 }
+
+
+/* ===== Filter kategori ===== */
+.search-box{ margin:-50px auto 30px; position:relative; z-index:2; }
+
+.categories{
+    width:92%;
+    margin:0 auto 10px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:14px;
+}
+
+.cat-card{
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    text-decoration:none;
+    color:#14213d;
+    display:flex;
+    flex-direction:column;
+    border:2px solid transparent;
+    box-shadow:0 4px 14px rgba(0,0,0,.07);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.cat-card:hover{ transform:translateY(-4px); box-shadow:0 12px 24px rgba(0,0,0,.12); }
+.cat-card.active{ border-color:#0c73d8; box-shadow:0 8px 22px rgba(12,115,216,.28); }
+
+.cat-photo{ display:block; aspect-ratio:4/3; background:#dbe9f6; overflow:hidden; }
+.cat-photo img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+.cat-card:hover .cat-photo img{ transform:scale(1.06); }
+.logo-photo{ display:flex; align-items:center; justify-content:center; background:#fff; }
+.logo-photo img{ width:70%; height:auto; object-fit:contain; }
+
+.cat-name{ padding:10px 12px 0; font-weight:600; font-size:15px; }
+.cat-count{ padding:0 12px 12px; font-size:13px; color:#6b7280; }
+.cat-card.active .cat-name{ color:#0c73d8; }
+
+.result-info{ width:92%; margin:22px auto 16px; font-size:15px; color:#4b5563; }
+.empty{ grid-column:1/-1; text-align:center; padding:40px 0; color:#6b7280; }
+
+.part-card p{ font-size:16px; }
+
+/* Logo di atas navbar biru diberi alas putih supaya teksnya terbaca */
+.navbar .logo{ background:#fff; border-radius:10px; padding:4px 10px; height:62px; }
